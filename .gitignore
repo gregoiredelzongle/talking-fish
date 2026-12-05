@@ -1,0 +1,13 @@
+# Secrets (ne jamais commiter)
+.env
+secrets.h
+
+# Sorties générées
+backend/out/
+__pycache__/
+*.pyc
+.venv/
+
+# Builds Arduino / PlatformIO
+build/
+.pio/

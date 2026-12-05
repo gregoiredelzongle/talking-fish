@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" font-family="Arial, Helvetica, sans-serif" font-size="15">
+  <title>Banc de test des moteurs : Arduino Mega, pont en H MX1508, deux moteurs</title>
+  <rect width="900" height="560" fill="#ffffff"/>
+  <text x="450" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#1a1a1a">Banc de test des moteurs</text>
+  <text x="450" y="58" text-anchor="middle" fill="#555555">Deux alimentations séparées, une seule masse commune</text>
+
+  <!-- Fils -->
+  <g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M240 160H420" stroke="#f57c00"/>
+    <path d="M240 200H420" stroke="#f9a825"/>
+    <path d="M240 240H420" stroke="#2e7d32"/>
+    <path d="M240 280H420" stroke="#1565c0"/>
+    <path d="M240 320H330V395H570" stroke="#111111"/>
+    <path d="M470 360V430" stroke="#d32f2f"/>
+    <path d="M570 360V430" stroke="#111111"/>
+    <path d="M620 180H700M620 210H700M620 270H700M620 300H700" stroke="#6d4c41"/>
+    <path d="M140 360V430" stroke="#9e9e9e" stroke-width="8"/>
+    <path d="M620 470H700" stroke="#9e9e9e" stroke-width="8"/>
+  </g>
+  <circle cx="570" cy="395" r="6" fill="#111111"/>
+  <text x="340" y="416" fill="#111111">masse commune</text>
+  <text x="152" y="400" fill="#555555">USB</text>
+  <text x="660" y="455" text-anchor="middle" fill="#555555">USB</text>
+
+  <!-- Arduino Mega -->
+  <text x="140" y="110" text-anchor="middle" font-weight="bold" fill="#00695c">Arduino Mega 2560</text>
+  <rect x="40" y="120" width="200" height="240" rx="8" fill="#e0f2f1" stroke="#00796b" stroke-width="2"/>
+  <g text-anchor="end" fill="#1a1a1a">
+    <text x="230" y="165">D9</text>
+    <text x="230" y="205">D6</text>
+    <text x="230" y="245">D5</text>
+    <text x="230" y="285">D3</text>
+    <text x="230" y="325">GND</text>
+  </g>
+
+  <!-- MX1508 -->
+  <text x="520" y="110" text-anchor="middle" font-weight="bold" fill="#b71c1c">Carte rouge MX1508</text>
+  <rect x="420" y="120" width="200" height="240" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+  <g fill="#1a1a1a">
+    <text x="430" y="165">IN1</text>
+    <text x="430" y="205">IN2</text>
+    <text x="430" y="245">IN3</text>
+    <text x="430" y="285">IN4</text>
+    <text x="470" y="350" text-anchor="middle" font-weight="bold">+</text>
+    <text x="570" y="350" text-anchor="middle" font-weight="bold">–</text>
+    <text x="610" y="200" text-anchor="end">MOTOR-A</text>
+    <text x="610" y="290" text-anchor="end">MOTOR-B</text>
+  </g>
+
+  <!-- Moteurs -->
+  <rect x="700" y="150" width="160" height="80" rx="8" fill="#efebe9" stroke="#6d4c41" stroke-width="2"/>
+  <text x="780" y="186" text-anchor="middle" fill="#1a1a1a">Moteur du corps</text>
+  <text x="780" y="208" text-anchor="middle" fill="#555555">(tête / queue)</text>
+  <rect x="700" y="250" width="160" height="80" rx="8" fill="#efebe9" stroke="#6d4c41" stroke-width="2"/>
+  <text x="780" y="286" text-anchor="middle" fill="#1a1a1a">Moteur</text>
+  <text x="780" y="308" text-anchor="middle" fill="#1a1a1a">de la bouche</text>
+
+  <!-- Carte micro-USB -->
+  <rect x="420" y="430" width="200" height="80" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="470" y="452" text-anchor="middle" fill="#1a1a1a">VCC</text>
+  <text x="570" y="452" text-anchor="middle" fill="#1a1a1a">GND</text>
+  <text x="520" y="494" text-anchor="middle" font-weight="bold" fill="#0d47a1">Carte micro-USB</text>
+
+  <!-- Chargeur -->
+  <rect x="700" y="430" width="160" height="80" rx="8" fill="#f5f5f5" stroke="#616161" stroke-width="2"/>
+  <text x="780" y="466" text-anchor="middle" fill="#1a1a1a">Chargeur USB</text>
+  <text x="780" y="488" text-anchor="middle" fill="#555555">5 V, 2 A</text>
+
+  <!-- PC -->
+  <rect x="40" y="430" width="200" height="80" rx="8" fill="#f5f5f5" stroke="#616161" stroke-width="2"/>
+  <text x="140" y="476" text-anchor="middle" fill="#1a1a1a">PC</text>
+</svg>
