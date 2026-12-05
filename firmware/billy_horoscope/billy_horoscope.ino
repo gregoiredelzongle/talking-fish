@@ -82,12 +82,16 @@ const uint8_t  MOTOR_PWM_BITS = 8;      // rapports cycliques ci-dessous sur 0..
 
 // ---- Bouton ----------------------------------------------------------------
 const uint32_t BUTTON_DEBOUNCE_MS = 30;
+// Après un appui pris en compte, les suivants sont ignorés pendant ce délai :
+// un contact qui rebondit (vieux bouton, fil tenu à la main) lançait puis
+// arrêtait la lecture dans la foulée.
+const uint32_t BUTTON_LOCKOUT_MS  = 500;
 
 // ---- Audio -----------------------------------------------------------------
 // Volume logiciel, 0.0 .. 4.0. Le haut-parleur d'origine ne supporte que 0,5 W
 // alors que l'ampli peut en fournir plus du triple : partir bas, monter à l'oreille,
 // et redescendre dès que le son grésille.
-const float AUDIO_GAIN = 0.4f;
+const float AUDIO_GAIN = 0.8f;
 // Tampon I2S : AUDIO_DMA_BUFFERS x AUDIO_DMA_FRAMES échantillons, soit environ
 // 64 ms à 24 kHz. Le son sort du haut-parleur avec ce retard par rapport au
 // moment où le décodeur produit l'échantillon (voir MOUTH_DELAY_MS).
@@ -118,8 +122,11 @@ const uint32_t HEAD_KICK_MS  = 300;
 const int      HEAD_HOLD_PWM = 0;    // maintien de la tête sortie
 
 // ---- Corps : queue pendant les silences ------------------------------------
-const uint32_t BODY_SILENCE_MS = 400;  // silence au-delà duquel la queue bat
+// Une voix de synthèse marque des pauses courtes (une virgule dure 0,2 à 0,3 s) :
+// avec un seuil plus long, la queue ne bat presque jamais.
+const uint32_t BODY_SILENCE_MS = 250;  // silence au-delà duquel la queue bat
 const uint8_t  TAIL_FLAP_COUNT = 2;    // coups de queue par silence (0 = désactivé)
+const uint8_t  TAIL_END_FLAPS  = 3;    // coups de queue quand l'horoscope est terminé (0 = désactivé)
 const int      TAIL_PWM        = 255;
 const uint32_t TAIL_ON_MS      = 180;  // moteur alimenté
 const uint32_t TAIL_OFF_MS     = 180;  // moteur relâché entre deux coups
@@ -445,6 +452,7 @@ static void bodyRelease(uint32_t now) {
 
 static void bodyUpdate(uint32_t now) {
   const uint32_t elapsed = now - bodyStateMs;
+  const bool headEnabled = (HEAD_KICK_PWM > 0) || (HEAD_HOLD_PWM > 0);
 
   switch (bodyState) {
     case BODY_IDLE:
@@ -467,8 +475,11 @@ static void bodyUpdate(uint32_t now) {
       }
       break;
 
+    // La tête et la queue partagent un moteur : si la tête est active, la voix
+    // qui reprend interrompt les coups de queue pour ressortir la tête. Tête
+    // désactivée, rien ne presse : la série de coups va jusqu'au bout.
     case BODY_TAIL_ON:
-      if (!silenceHandled) {  // la voix a repris : la tête ressort tout de suite
+      if (headEnabled && playState == PLAY_RUNNING && !silenceHandled) {
         bodyHeadOut(now);
       } else if (elapsed >= TAIL_ON_MS) {
         if (tailFlapsLeft > 0) {
@@ -479,13 +490,15 @@ static void bodyUpdate(uint32_t now) {
       break;
 
     case BODY_TAIL_OFF:
-      if (!silenceHandled) {
+      if (headEnabled && playState == PLAY_RUNNING && !silenceHandled) {
         bodyHeadOut(now);
       } else if (elapsed >= TAIL_OFF_MS) {
         if (tailFlapsLeft > 0) {
           bodyEnter(BODY_TAIL_ON, -TAIL_PWM, now);
-        } else {
+        } else if (playState == PLAY_RUNNING) {
           bodyHeadOut(now);  // fin des coups de queue : la tête ressort
+        } else {
+          bodyRelease(now);  // salut final terminé : tout se relâche
         }
       }
       break;
@@ -579,6 +592,19 @@ static void releaseAudioSources() {
   }
 }
 
+// Hors lecture, la bibliothèque démonte la sortie I2S et ses trois broches
+// flottent : le MAX98357A prend alors les parasites pour une horloge et le
+// haut-parleur grésille (encore plus quand on touche les fils). On les tient
+// à 0 ; sans horloge, l'ampli se met de lui-même en veille. La lecture suivante
+// reconfigure les broches en I2S.
+static void i2sPinsQuiet() {
+  const uint8_t pins[] = { PIN_I2S_BCLK, PIN_I2S_LRC, PIN_I2S_DIN };
+  for (const uint8_t pin : pins) {
+    pinMode(pin, OUTPUT);
+    digitalWrite(pin, LOW);
+  }
+}
+
 static void startPlayback(uint32_t now) {
   beatsCancel();
 
@@ -595,6 +621,7 @@ static void startPlayback(uint32_t now) {
   if (!audioFile->isOpen() || !mp3->begin(audioId3, audioOut)) {
     Serial.println("[audio] ERREUR : impossible de demarrer la lecture");
     releaseAudioSources();
+    i2sPinsQuiet();
     beatsStart(NO_CACHE_BEATS, now);
     return;
   }
@@ -610,15 +637,23 @@ static void startPlayback(uint32_t now) {
                 cachedDate[0] ? cachedDate : "?", (unsigned)audioFile->getSize(), (unsigned)ESP.getFreeHeap());
 }
 
-static void finishPlayback(const char *reason, uint32_t now) {
+// flourish : true quand l'horoscope est allé au bout, pour le salut final de la queue.
+static void finishPlayback(const char *reason, uint32_t now, bool flourish) {
   mp3->stop();  // arrête le décodeur, la sortie I2S et ferme le fichier
+  i2sPinsQuiet();
   releaseAudioSources();
   audioOut->resetAnalysis();
 
   playState = PLAY_IDLE;
   isPlaying = false;
   mouthWantOpen = false;  // la bouche se relâche au prochain mouthUpdate()
-  bodyRelease(now);
+  if (flourish && TAIL_END_FLAPS > 0) {
+    silenceHandled = true;
+    tailFlapsLeft = TAIL_END_FLAPS;
+    bodyEnter(BODY_TAIL_ON, -TAIL_PWM, now);
+  } else {
+    bodyRelease(now);
+  }
   Serial.printf("[audio] fin de lecture (%s) apres %lu ms\n", reason, (unsigned long)(now - playStartMs));
 }
 
@@ -652,7 +687,7 @@ static void audioUpdate(uint32_t now) {
           drainFramesLeft = (uint32_t)AUDIO_DMA_BUFFERS * (uint32_t)AUDIO_DMA_FRAMES;
           drainDeadlineMs = now + 1000;
         } else {
-          finishPlayback("erreur de decodage", now);
+          finishPlayback("erreur de decodage", now, false);
           return;
         }
       }
@@ -665,7 +700,7 @@ static void audioUpdate(uint32_t now) {
         drainFramesLeft--;
       }
       if (drainFramesLeft == 0 || (int32_t)(now - drainDeadlineMs) >= 0) {
-        finishPlayback("fin du fichier", now);
+        finishPlayback("fin du fichier", now, true);
         return;
       }
       break;
@@ -996,6 +1031,7 @@ void setup() {
   audioOut->SetBuffers(AUDIO_DMA_BUFFERS, AUDIO_DMA_FRAMES * 4);
   audioOut->SetOutputModeMono(true);
   audioOut->SetGain(AUDIO_GAIN);
+  i2sPinsQuiet();
 
   mp3 = new AudioGeneratorMP3();
   mp3->RegisterStatusCB(mp3StatusCallback, nullptr);
@@ -1008,10 +1044,12 @@ void setup() {
 
 void loop() {
   const uint32_t now = millis();
+  static uint32_t lastPressMs = 0;
 
-  if (buttonPressed(now)) {
+  if (buttonPressed(now) && (now - lastPressMs) >= BUTTON_LOCKOUT_MS) {
+    lastPressMs = now;
     if (playState != PLAY_IDLE) {
-      finishPlayback("arret par le bouton", now);
+      finishPlayback("arret par le bouton", now, false);
     } else {
       startPlayback(now);
     }

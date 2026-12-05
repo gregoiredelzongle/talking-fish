@@ -125,6 +125,11 @@ Relevé du 5 décembre 2026, à l'ouverture :
 - Piles d'origine : 4 × AA, soit 6 V. Les moteurs tourneront un peu plus doucement en 5 V.
 - Bouton : deux fils blancs, simple contact. Aussi présents et inutilisés : un
   interrupteur SENSOR / ON au dos, un capteur de lumière (« CDS » sur la carte d'origine).
+- Maquette ESP32 validée le 5 décembre : voix nette à `AUDIO_GAIN = 0.8`, bouche synchronisée,
+  queue qui bat aux pauses et trois fois à la fin. Deux pièges rencontrés : un câble USB
+  « charge seule » rend l'ESP32 invisible du PC, et il faut tenir le bouton BOOT pendant
+  le téléversement. Les fils du haut-parleur, très fins, doivent être repliés en double
+  dans le bornier à vis, sinon le son grésille.
 - PWM relevés au banc de test (Mega, 5 V) — bouche : s'ouvre franchement à 255, à peine
   à 225 ; le PWM de maintien (`MOUTH_HOLD_PWM`) reste à régler sur l'ESP32, 110 sera
   peut-être trop faible. Queue : bat bien à 225 et à 255.
