@@ -42,7 +42,16 @@ jobs:
       - name: Générer le texte et l'audio
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          TTS_VOICE: ${{ vars.TTS_VOICE || 'fr-FR-HenriNeural' }}
+          # Réglages de la voix, facultatifs : sans variable, generate.py garde ses défauts.
+          TTS_VOICE: ${{ vars.TTS_VOICE }}
+          TTS_RATE: ${{ vars.TTS_RATE }}
+          VOICE_SHIFT: ${{ vars.VOICE_SHIFT }}
+          VOICE_WOBBLE: ${{ vars.VOICE_WOBBLE }}
+          # Lieu de la météo : en secrets, pour qu'il n'apparaisse ni dans le dépôt ni
+          # dans les journaux. Sans eux, la rubrique météo est sautée.
+          WEATHER_LATITUDE: ${{ secrets.WEATHER_LATITUDE }}
+          WEATHER_LONGITUDE: ${{ secrets.WEATHER_LONGITUDE }}
+          WEATHER_PLACE: ${{ vars.WEATHER_PLACE }}
         run: python backend/generate.py ${{ inputs.force && '--force' || '' }}
 
       # Garde une trace de chaque horoscope, évite les répétitions, et maintient le dépôt

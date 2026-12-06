@@ -3,12 +3,17 @@
 Un Big Mouth Billy Bass modifié : on appuie sur son bouton, il annonce avec une voix
 de synthèse l'horoscope du jour du signe Poissons, en bougeant la bouche en rythme.
 
+Depuis le 6 décembre 2026, c'est une petite matinale entre deux jingles : Billy salue
+Eva, donne la météo du jour et comment s'habiller, une anecdote, l'horoscope des
+Poissons et une blague. Le détail est dans [backend/README.md](backend/README.md).
+
 ## Comment ça marche
 
 ```
 [GitHub Actions, 1×/jour]                      [Dans le poisson]
- Claude API → texte de l'horoscope              Bouton rouge d'origine
- edge-tts  → today.mp3 (mono 24 kHz)                  │
+ Open-Meteo → prévisions du jour
+ Claude API → texte du programme                Bouton rouge d'origine
+ edge-tts + jingles → today.mp3 (mono 24 kHz)         │
  publie today.mp3 + today.json ──HTTPS/WiFi──►  ESP32 ──I2S──► MAX98357A ──► haut-parleur d'origine
  (GitHub Pages)                                   │
                                                   └─ 4 GPIO ─► MX1508 ─► moteur bouche + moteur corps

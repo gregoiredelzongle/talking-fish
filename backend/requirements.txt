@@ -1,4 +1,5 @@
 anthropic
 edge-tts
+imageio-ffmpeg
 python-dotenv
 tzdata
