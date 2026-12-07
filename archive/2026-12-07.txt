@@ -1,0 +1,9 @@
+[salut] Oh, bonjour Eva ! C'est lundi, et Billy frétille déjà sur son mur, la nageoire en pleine forme !
+
+[meteo] Dehors, hop, un grand brouillard ce matin ! Il fera de zéro à trois degrés, ressenti entre moins trois et zéro. Pas une goutte de pluie, presque pas de vent. Le ciel s'éclaircit un peu l'après-midi, puis se couvre le soir. Alors gros manteau, gants, bonnet, et un vêtement clair pour qu'on te voie, Eva !
+
+[savoir] Ah, et voici un truc fou ! Les flamants roses ne naissent pas roses, Eva. Les poussins sont gris ! Leur couleur vient de leur nourriture, des petites algues et des crevettes pleines de pigments. Sans ce menu, ils pâliraient !
+
+[horoscope] Et maintenant, les étoiles ! Eva, ce lundi, la Lune se cache dans le brouillard et refuse d'en sortir avant midi. En amour, un regard tendre t'attend derrière une fenêtre embuée. Côté travail, ton stylo préféré complote, surveille-le. Côté argent, un ticket de caisse te sourira. Mon conseil, avance avec la sérénité d'un poisson qui n'a jamais vu la mer.
+
+[blague] Allez, une devinette ! Quel est le comble pour un électricien ? De ne pas être au courant ! Hop, c'est tout pour ce matin. Belle journée, Eva, et garde le bout du nez au chaud !
