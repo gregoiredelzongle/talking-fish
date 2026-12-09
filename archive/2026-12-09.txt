@@ -1,0 +1,9 @@
+[salut] Hé, Eva ! On est mercredi, pile au milieu de la semaine, et Billy pétille comme une limonade !
+
+[meteo] Dehors, ciel couvert ce matin, huit degrés vers huit heures. Ensuite, quelques petites gouttes possibles l'après-midi et le soir, avec un risque de pluie de vingt-cinq pour cent au plus. Il fera de quatre à douze degrés, ressenti d'un à dix. Rafales à vingt-six kilomètres heure. Alors manteau, écharpe et petit parapluie dans le sac, Eva !
+
+[savoir] Allez, un fait qui chamboule tout ! Pour les botanistes, la banane est une baie, Eva. La fraise, elle, n'en est pas une ! Ses vrais fruits, ce sont les petits grains sur sa peau. La nature adore nous embrouiller !
+
+[horoscope] Côté étoiles, Eva, Jupiter fait des longueurs dans un bocal cosmique, et ça te porte chance. En amour, quelqu'un rira à ta blague avant même la chute. Côté travail, un tiroir coincé s'ouvrira enfin. Côté argent, une chaussette orpheline retrouvera sa jumelle. Conseil des astres, dis bonjour à ton reflet dans chaque vitre, c'est un poisson qui te le dit !
+
+[blague] Et avant de filer, une devinette ! Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon, ils tombent dans le bateau ! Hihi ! Excellent mercredi, Eva, Billy pose son micro et retourne contempler le mur !
