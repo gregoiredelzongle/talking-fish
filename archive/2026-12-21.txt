@@ -1,0 +1,9 @@
+[salut] Bonjour bonjour, Eva ! C'est lundi, et Billy brille de toutes ses écailles, prêt pour la semaine de Noël !
+
+[meteo] Et la météo de ce lundi ? Gris et sec le matin, huit degrés au réveil. Dix degrés l'après-midi, sans pluie. Mais ce soir, la pluie faible arrive, quatre-vingt-huit pour cent de risque. Ressenti de quatre à sept. Rafales à trente-cinq kilomètres heure. Alors, Eva, doudoune chaude, écharpe, et un parapluie solide pour le retour !
+
+[savoir] Savais-tu, Eva ? La tour Eiffel grandit en été. Avec la chaleur, son métal se dilate et elle gagne quelques centimètres. En hiver, elle se tasse un peu. Ce matin, elle fait le dos rond, comme nous sous la couette !
+
+[horoscope] Horoscope des Poissons, Eva ! Andromède a perdu une chaussure de vair et clopine joyeusement. En amour, quelqu'un te proposera le plus beau marron chaud, accepte. Au travail, ton stylo écrira une très bonne phrase. Côté argent, une pièce oubliée au fond d'une poche jouera les héroïnes. Ordre formel des étoiles, salue ton reflet dans chaque flaque. Je fais pareil, et mon reflet ne répond jamais !
+
+[blague] Une petite dernière pour la route, Eva ! Pourquoi les plongeurs plongent-ils toujours en arrière ? Parce que sinon, ils tombent dans le bateau ! Ha ! Belle semaine à toi, Eva. Billy ferme le clapet et te souhaite un lundi tout doux !
