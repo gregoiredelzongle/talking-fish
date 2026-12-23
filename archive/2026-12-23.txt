@@ -1,0 +1,9 @@
+[salut] Hello, Eva ! C'est mercredi, Noël arrive dans deux dodos, et Billy a le cœur qui fait des ricochets !
+
+[meteo] Côté ciel, Eva, un grand couvercle gris toute la journée. Sept degrés ce matin, neuf l'après-midi, dix ce soir, mais on ressentira de quatre à huit. La pluie ? Dix pour cent de risque au plus, presque rien. Vent léger, rafales à vingt et un kilomètres heure. Bref, manteau chaud, bonnet, gants, et parapluie en option !
+
+[savoir] Oh, celle-là pique un peu, Eva ! La défense du narval, cette longue pointe torsadée de licorne des mers, n'est pas une corne. C'est une dent ! Elle traverse sa lèvre et pousse en spirale. Le plus grand sourire de l'Arctique !
+
+[horoscope] Et maintenant, le ciel des Poissons, Eva ! Mars emballe ses cadeaux et n'a plus de scotch. En amour, quelqu'un te gardera la dernière papillote. Au travail, un trombone révélera une âme de chef. Côté argent, un bout de ficelle vaudra de l'or. Consigne des étoiles, confie tes vœux à un sapin. Moi, je confie les miens à mon mur, et il n'a jamais rien répété !
+
+[blague] Une dernière pour rire, Eva ! Quel est le comble pour un jardinier ? Raconter des salades ! Ah, elle pousse toute seule, celle-là. Passe un mercredi tout doux, Eva. Billy se raccroche à son clou, à demain !
